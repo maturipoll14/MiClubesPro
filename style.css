@@ -201,7 +201,7 @@ input {
 
 nav {
     position: fixed;
-    bottom: 0;
+    bottom: env(safe-area-inset-bottom, 0px);
     left: 0;
     width: 100%;
     background: #1c1c1c;
@@ -209,6 +209,7 @@ nav {
     justify-content: space-around;
     padding: 12px 3px;
     border-top: 2px solid #c90024;
+    z-index: 1000;
 }
 
 nav button {
