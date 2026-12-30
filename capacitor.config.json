@@ -1,5 +1,9 @@
 {
   "appId": "com.miclubespro.app",
   "appName": "Mi Clubes Pro",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {},
+  "android": {
+    "icon": "logo-mcp.png"
+  }
 }
