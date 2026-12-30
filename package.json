@@ -1,0 +1,15 @@
+{
+  "name": "mi-clubes-pro",
+  "version": "1.0.0",
+  "description": "Mi Clubes Pro - Seguimiento de carrera",
+  "private": true,
+  "scripts": {
+    "build": "echo Build listo"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
