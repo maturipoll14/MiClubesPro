@@ -31,6 +31,9 @@ jobs:
       - name: Preparar archivos
         run: npm run build
 
+      - name: Generar iconos Android
+        run: npx capacitor-assets generate --android
+
       - name: Crear proyecto Android
         run: npx cap add android
 
