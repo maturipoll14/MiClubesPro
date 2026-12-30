@@ -9,6 +9,7 @@ body {
     font-family: Arial, sans-serif;
     background: #101010;
     color: white;
+    padding-top: env(safe-area-inset-top);
     padding-bottom: calc(90px + env(safe-area-inset-bottom));
 }
 
