@@ -1,10 +1,10 @@
 {
   "name": "mi-clubes-pro",
   "version": "1.0.0",
-  "description": "Mi Clubes Pro - Seguimiento de carrera",
+  "description": "Mi Clubes Pro",
   "private": true,
   "scripts": {
-    "build": "echo Build listo"
+    "build": "mkdir -p www && cp index.html style.css script.js www/"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3"
