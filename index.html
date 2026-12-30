@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Clubes Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>MI <span>CLUBES PRO</span></h1>
+    <p>Tu carrera, tus estadísticas.</p>
+</header>
+
+<main>
+
+    <!-- INICIO -->
+    <section id="inicio" class="seccion activa">
+
+        <h2>¡Bienvenido a Mi Clubes Pro!</h2>
+        <p>Tu carrera como jugador, en un solo lugar.</p>
+
+        <!-- PERFIL -->
+        <div class="tarjeta">
+            <h3>Mi perfil de jugador</h3>
+
+            <div class="perfil">
+                <div class="avatar">
+                    <img id="fotoPerfil" style="display:none;" alt="Foto de perfil">
+                    <span id="avatarDefault">🧤</span>
+                </div>
+
+                <div>
+                    <h2 id="nombrePerfil">Mi jugador</h2>
+                    <p>Posición: <span id="posicionPerfil">Arquero</span></p>
+                    <p>Arquetipo: <span id="arquetipoPerfil">--</span></p>
+                    <p>Número: <span id="numeroPerfil">--</span></p>
+                </div>
+            </div>
+
+            <!-- CARTA DEL JUGADOR -->
+            <div class="carta-jugador">
+
+                <h2>--</h2>
+                <p id="posicionCarta">ARQ</p>
+                <h3 id="nombreCarta">MI JUGADOR</h3>
+                <p>CALIFICACIÓN GENERAL</p>
+
+                <div class="stats">
+                    <span id="stat1">REF --</span>
+                    <span id="stat2">EST --</span>
+                    <span id="stat3">SAQ --</span>
+                    <span id="stat4">VEL --</span>
+                    <span id="stat5">POS --</span>
+                </div>
+
+                <button type="button"
+                    class="boton-principal"
+                    onclick="mostrarEditorCarta()">
+                    Editar carta
+                </button>
+
+                <div id="editorCarta" style="display:none;">
+
+                    <h3>Editar valoraciones</h3>
+
+                    <label for="mediaInput">Media general</label>
+                    <input type="number" id="mediaInput" min="1" max="99" placeholder="Ej: 92">
+
+                    <div id="atributosInput"></div>
+
+                    <button type="button" onclick="guardarCarta()" class="boton-principal">
+                        Guardar carta
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- RESUMEN -->
+        <div class="tarjeta">
+            <h3>Resumen de carrera</h3>
+
+            <div class="resumen-grid">
+                <div class="dato"><strong>0</strong><span>Partidos</span></div>
+                <div class="dato"><strong>0</strong><span>Victorias</span></div>
+                <div class="dato"><strong>0</strong><span>Empates</span></div>
+                <div class="dato"><strong>0</strong><span>Derrotas</span></div>
+                <div class="dato"><strong>0.0</strong><span>Promedio</span></div>
+                <div class="dato"><strong>0</strong><span>Equipos</span></div>
+            </div>
+        </div>
+
+        <!-- ULTIMOS PARTIDOS -->
+        <div class="tarjeta">
+            <h3>Últimos 5 partidos</h3>
+            <div id="ultimosPartidos">
+                <p>Todavía no hay partidos registrados.</p>
+            </div>
+        </div>
+
+        <!-- ESTADO DE FORMA -->
+        <div class="tarjeta">
+            <h3>Estado de forma</h3>
+            <div class="forma">
+                <span>⚪</span>
+                <strong id="estadoForma">Sin datos</strong>
+            </div>
+            <p>Se actualizará según tus calificaciones recientes.</p>
+        </div>
+
+        <!-- ACCESOS RAPIDOS -->
+        <div class="tarjeta">
+            <h3>Accesos rápidos</h3>
+            <div class="accesos">
+                <button type="button" onclick="mostrarSeccion('equipos')">🛡️ Mis equipos</button>
+                <button type="button" onclick="mostrarSeccion('actividad')">⏱️ Mi actividad</button>
+                <button type="button" onclick="mostrarSeccion('rendimiento')">📝 Registro de Partidos</button>
+                <button type="button" onclick="mostrarSeccion('estadisticas')">📊 Estadísticas</button>
+            </div>
+        </div>
+
+        <!-- CONFIGURACION -->
+        <div class="tarjeta">
+            <h3>Configuración del perfil</h3>
+
+            <label for="fotoInput">Foto de perfil</label>
+            <input type="file" id="fotoInput" accept="image/*">
+
+            <label for="nombreInput">Nombre del jugador</label>
+            <input type="text" id="nombreInput" placeholder="Escribí tu nombre">
+
+            <label for="posicionInput">Posición</label>
+            <select id="posicionInput" onchange="mostrarArquetipos(this.value)">
+                <option value="Arquero">Arquero</option>
+                <option value="Defensor">Defensor</option>
+                <option value="Mediocampista">Mediocampista</option>
+                <option value="Delantero">Delantero</option>
+            </select>
+
+            <label for="arquetipoInput">Arquetipo</label>
+            <select id="arquetipoInput">
+                <option value="">Seleccioná un arquetipo</option>
+            </select>
+
+            <label for="numeroInput">Número de camiseta</label>
+            <input type="number" id="numeroInput" placeholder="Número">
+
+            <button type="button" class="boton-principal" onclick="guardarPerfil()">
+                Guardar perfil
+            </button>
+        </div>
+
+    </section>
+
+    <!-- MIS EQUIPOS -->
+    <section id="equipos" class="seccion">
+
+        <h2>🛡️ Mis equipos</h2>
+        <p>Registrá tus equipos actuales y anteriores.</p>
+
+        <div class="tarjeta">
+            <h3>Agregar nuevo equipo</h3>
+
+            <label for="nombreEquipo">Nombre del equipo</label>
+            <input type="text" id="nombreEquipo" placeholder="Ej: Kingdom Elite">
+
+            <label for="escudoEquipo">Escudo del equipo</label>
+            <input type="file" id="escudoEquipo" accept="image/*">
+
+            <button type="button" class="boton-principal" onclick="guardarEquipo()">
+                Agregar equipo
+            </button>
+        </div>
+
+        <div class="tarjeta" id="contenedorListaEquipos">
+            <h3>Mis clubes</h3>
+            <div id="listaEquipos">
+                <p>Todavía no agregaste equipos.</p>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE RENDIMIENTO DEL EQUIPO -->
+        <div id="detalleEquipo" style="display:none;">
+
+            <button type="button" class="boton-principal" onclick="volverAEquipos()">
+                ← Volver a mis equipos
+            </button>
+
+            <div class="tarjeta">
+                <div id="encabezadoEquipo"></div>
+                <h3>📊 Rendimiento del equipo</h3>
+                <div id="estadisticasEquipo"></div>
+            </div>
+
+            <div class="tarjeta">
+                <h3>⭐ Rendimiento por arquetipo</h3>
+                <div id="arquetiposEquipo"></div>
+            </div>
+
+            <div class="tarjeta">
+                <h3>⚽ Historial de partidos</h3>
+                <div id="partidosEquipo"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    
+<!-- ACTIVIDAD -->
+<section id="actividad" class="seccion">
+
+    <h2>⚽ Mi actividad</h2>
+    <p>Tu actividad y evolución dentro de Clubes Pro.</p>
+
+    <div class="actividad-resumen">
+
+        <div class="actividad-card">
+            <span>📅 Última actividad</span>
+            <strong id="ultimaActividad">Sin actividad</strong>
+        </div>
+
+        <div class="actividad-card">
+    <span>🏆 Último resultado</span>
+    <div id="ultimoResultado">
+        <p>Todavía no hay resultados.</p>
+    </div>
+        </div>
+
+        <div class="actividad-card">
+            <span>🏟️ Equipos utilizados</span>
+            <strong id="equiposUtilizados">0</strong>
+        </div>
+
+        <div class="actividad-card">
+            <span>📊 Actividad semanal</span>
+            <strong id="actividadSemanal">0 partidos</strong>
+        </div>
+
+        <div class="actividad-card">
+            <span>🔥 Días consecutivos jugando</span>
+            <strong id="diasConsecutivos">0 días</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- REGISTRO DE PARTIDOS -->
+    <section id="rendimiento" class="seccion">
+
+        <h2>Mi Registro</h2>
+        <p>Registrá tus partidos y seguí tu evolución.</p>
+
+        <div class="tarjeta">
+            <h3>Registrar nuevo partido</h3>
+
+            <label for="fechaPartido">Fecha</label>
+            <input type="date" id="fechaPartido">
+
+            <label for="rivalPartido">Equipo rival</label>
+            <input type="text" id="rivalPartido" placeholder="Nombre del rival">
+
+            <label for="equipoPartido">Equipo en el que jugué</label>
+            <input type="text" id="equipoPartido" placeholder="Nombre de tu equipo">
+
+            <label for="posicionPartido">Posición utilizada</label>
+            <select id="posicionPartido" onchange="actualizarArquetiposPartido()">
+                <option value="Arquero">Arquero</option>
+                <option value="Defensor">Defensor</option>
+                <option value="Mediocampista">Mediocampista</option>
+                <option value="Delantero">Delantero</option>
+            </select>
+
+            <label for="arquetipoPartido">Arquetipo utilizado</label>
+            <select id="arquetipoPartido" onchange="mostrarEstadisticasPartido()">
+                <option value="">Seleccioná un arquetipo</option>
+            </select>
+
+            <div id="estadisticasPartido"></div>
+
+            <label for="resultadoPartido">Resultado</label>
+            <select id="resultadoPartido">
+                <option value="">Seleccioná el resultado</option>
+                <option value="Victoria">Victoria</option>
+                <option value="Empate">Empate</option>
+                <option value="Derrota">Derrota</option>
+            </select>
+
+            <label for="calificacionPartido">Calificación del jugador</label>
+            <input type="number" id="calificacionPartido" min="1" max="10" step="0.1" placeholder="Ej: 8.5">
+
+            <button type="button" class="boton-principal" onclick="guardarPartido()">
+                Guardar partido
+            </button>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Historial de partidos</h3>
+            <div id="historialPartidos">
+                <p>Todavía no hay partidos registrados.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ESTADISTICAS -->
+<section id="estadisticas" class="seccion">
+
+    <h2>🏆 Estadísticas y evolución</h2>
+    <p>Tu trayectoria y tus logros como jugador.</p>
+
+    <div class="estadistica-acordeon">
+
+        <!-- RECORDS -->
+        <div class="estadistica-item">
+            <button class="estadistica-boton" onclick="toggleEstadistica(this)">
+                <span>🥇 Récords personales</span>
+                <span class="flecha">⌄</span>
+            </button>
+            <div class="estadistica-contenido">
+                <div id="recordsPersonales">
+                    <p>Tus récords aparecerán automáticamente.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEJOR PARTIDO -->
+        <div class="estadistica-item">
+            <button class="estadistica-boton" onclick="toggleEstadistica(this)">
+                <span>⭐ Mi mejor partido</span>
+                <span class="flecha">⌄</span>
+            </button>
+            <div class="estadistica-contenido">
+                <div id="mejorPartido">
+                    <p>Tu mejor actuación aparecerá automáticamente.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RENDIMIENTO HISTORICO -->
+        <div class="estadistica-item">
+            <button class="estadistica-boton" onclick="toggleEstadistica(this)">
+                <span>📈 Evolución como jugador</span>
+                <span class="flecha">⌄</span>
+            </button>
+            <div class="estadistica-contenido">
+                <div id="rendimientoHistorico">
+                    <p>Acá aparecerá la evolución de tu carrera.</p>
+                </div>
+            </div>
+        </div>
+
+      <!-- RACHAS HISTÓRICAS -->
+<div class="estadistica-item">
+    <button class="estadistica-boton" onclick="toggleEstadistica(this)">
+        <span>🔥 Rachas históricas</span>
+        <span class="flecha">⌄</span>
+    </button>
+
+    <div class="estadistica-contenido">
+        <div id="rachasHistoricas">
+            <p>Tus mejores rachas aparecerán automáticamente.</p>
+        </div>
+    </div>
+</div>
+
+      <!-- LOGROS PERSONALES -->
+<div class="estadistica-item">
+    <button class="estadistica-boton" onclick="toggleEstadistica(this)">
+        <span>🏅 Logros personales</span>
+        <span class="flecha">⌄</span>
+    </button>
+
+    <div class="estadistica-contenido">
+        <div id="logrosPersonales">
+            <p>Tus logros aparecerán automáticamente.</p>
+        </div>
+    </div>
+</div>
+
+        <!-- PALMARES -->
+        <div class="estadistica-item">
+            <button class="estadistica-boton" onclick="toggleEstadistica(this)">
+                <span>🏆 Mi palmarés</span>
+                <span class="flecha">⌄</span>
+            </button>
+            <div class="estadistica-contenido">
+                <div id="palmares">
+
+    <div class="palmares-formulario">
+
+        <h3>Agregar nuevo logro</h3>
+
+        <label for="tituloPalmares">Nombre del título</label>
+        <input type="text" id="tituloPalmares" placeholder="Ej: Champions League">
+
+        <label for="equipoPalmares">Equipo</label>
+        <input type="text" id="equipoPalmares" placeholder="Nombre de tu equipo">
+
+        <label for="fechaPalmares">Fecha de obtención</label>
+        <input type="date" id="fechaPalmares">
+
+        <label for="descripcionPalmares">Descripción (opcional)</label>
+        <textarea id="descripcionPalmares" placeholder="Contá cómo conseguiste este título"></textarea>
+
+        <button type="button" class="boton-principal" onclick="agregarTitulo()">
+            🏆 Agregar título
+        </button>
+
+    </div>
+
+    <div id="listaPalmares">
+        <p>Todavía no agregaste títulos.</p>
+    </div>
+
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+    <!-- EXPORTAR DATOS -->
+    <div class="tarjeta exportacion-inicio">
+        <h3>📥 Exportar datos</h3>
+        <p>Guardá y conservá una copia de tu carrera.</p>
+
+        <div class="exportacion-tarjeta">
+            <h3>📄 Informe de estadísticas</h3>
+            <p>Generá un informe PDF con tus estadísticas, récords y logros.</p>
+
+            <button type="button" onclick="exportarPDF()">
+                Descargar informe PDF
+            </button>
+        </div>
+
+        <div class="exportacion-tarjeta">
+            <h3>📊 Historial de partidos</h3>
+            <p>Descargá todos tus partidos registrados en formato CSV.</p>
+
+            <button type="button" onclick="exportarHistorialCSV()">
+                Descargar historial
+            </button>
+        </div>
+    </div>
+
+</section>
+
+  <!-- EXPORTACION -->
+
+
+</main>
+
+<!-- NAVEGACION INFERIOR -->
+<nav>
+    <button type="button" onclick="mostrarSeccion('inicio')">🏠 Inicio</button>
+    <button type="button" onclick="mostrarSeccion('equipos')">🛡️ Equipos</button>
+    <button type="button" onclick="mostrarSeccion('actividad')">⚽ Actividad</button>
+    <button type="button" onclick="mostrarSeccion('rendimiento')">📝 Registro de partidos</button>
+    <button type="button" onclick="mostrarSeccion('estadisticas')">🏆 Estadísticas</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
